@@ -1,0 +1,260 @@
+.container{
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.content {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 24px;
+  width: calc(100% - 40px);
+  max-width: 980px;
+}
+
+.content:not(.has-result) {
+  max-width: 360px;
+}
+
+.calculator{
+  background: white;
+  padding: 30px;
+  width: 300px;
+  flex: 0 0 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+}
+
+.calculator label{
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.calculator input{
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.calculator button{
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+.result-card {
+  background: white;
+  padding: 35px;
+  border-radius: 25px;
+  max-width: 620px;
+  width: 620px;
+  margin: 0;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+  box-sizing: border-box;
+}
+
+.result-card h3 {
+  font-size: 22px;
+}
+
+.description {
+  color: #777;
+  line-height: 1.6;
+}
+
+.chart-container {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0 20px;
+}
+
+.bmi-chart {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #818cf8 0% 25%,
+    #45aaa4 25% 50%,
+    #f5a400 50% 75%,
+    #e65c78 75% 100%
+  );
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-center {
+  width: 225px;
+  height: 225px;
+  border-radius: 50%;
+  background: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chart-center h2 {
+  font-size: 25px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.chart-center p {
+  margin: 6px 0 0;
+  color: #555;
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.health-details {
+  margin-top: 30px;
+  line-height: 2;
+  color: #555;
+}
+
+.health-details strong {
+  color: #222;
+  margin-right: 8px;
+}
+
+@media (max-width: 480px) {
+  .result-card {
+    padding: 22px;
+  }
+
+  .bmi-chart {
+    width: 240px;
+    height: 240px;
+  }
+
+  .chart-center {
+    width: 180px;
+    height: 180px;
+  }
+
+  .chart-center h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 980px) {
+  .container {
+    justify-content: flex-start;
+    padding: 32px 0;
+  }
+
+  .content,
+  .content.has-result {
+    max-width: 620px;
+    flex-direction: column;
+  }
+
+  .calculator,
+  .result-card {
+    width: 100%;
+  }
+
+  .calculator {
+    flex-basis: auto;
+  }
+}
+
+
+.bmi-chart {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    #818cf8 0% 28.33%,
+    #45aaa4 28.33% 50%,
+    #f5a400 50% 66.67%,
+    #e65c78 66.67% 100%
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Rotating indicator track */
+
+.indicator-track {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.8s ease-in-out;
+}
+
+/* Indicator needle */
+
+.indicator-needle {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 3px;
+  height: 25px;
+  background: #222;
+  transform: translateX(-50%);
+  border-radius: 5px;
+}
+
+/* Indicator dot */
+
+.indicator-marker {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 17px;
+  height: 17px;
+  background: #222;
+  border: 3px solid white;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Centre of chart */
+
+.chart-center {
+  position: relative;
+  z-index: 1;
+  width: 225px;
+  height: 225px;
+  border-radius: 50%;
+  background: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
